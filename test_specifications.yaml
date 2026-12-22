@@ -1,0 +1,28 @@
+# ILLUSTRATIVE limits for a simulated op amp. Not from any vendor datasheet.
+spec_version: "0.2"
+dut: {name: ICATE-OPAMP-SIM, type: general-purpose bipolar-input op amp, simulated: true}
+conditions: {vs_pos_V: 5.0, vs_neg_V: -5.0, rload_ohm: 10000, vcm_V: 0.0, temp_C: 25}
+limit_rule: inclusive   # value == LSL or USL passes
+tests:
+  - {id: T010, name: supply_current,    unit: mA,      lsl: 0.5,   usl: 2.0,   category: current,    stage: production, time_ms: 5}
+  - {id: T020, name: offset_voltage,    unit: mV,      lsl: -3.0,  usl: 3.0,   category: parametric, stage: production, time_ms: 20}
+  - {id: T030, name: bias_current,      unit: nA,      lsl: 0,     usl: 200,   category: current,    stage: production, time_ms: 30}
+  - {id: T040, name: offset_current,    unit: nA,      lsl: -30,   usl: 30,    category: current,    stage: production, time_ms: 5}
+  - {id: T050, name: output_high,       unit: V,       lsl: 3.5,   usl: null,  category: functional, stage: production, time_ms: 5}
+  - {id: T060, name: output_low,        unit: V,       lsl: null,  usl: -3.5,  category: functional, stage: production, time_ms: 5}
+  - {id: T070, name: open_loop_gain,    unit: dB,      lsl: 90,    usl: null,  category: functional, stage: production, time_ms: 25}
+  - {id: T080, name: cmrr,              unit: dB,      lsl: 80,    usl: null,  category: parametric, stage: production, time_ms: 25}
+  - {id: T090, name: psrr,              unit: dB,      lsl: 80,    usl: null,  category: parametric, stage: production, time_ms: 25}
+  - {id: T100, name: closed_loop_gain,  unit: V/V,     lsl: 10.89, usl: 11.11, category: functional, stage: production, time_ms: 10}
+  - {id: T110, name: gain_bandwidth,    unit: MHz,     lsl: 0.8,   usl: 1.5,   category: parametric, stage: production, time_ms: 40}
+  - {id: T120, name: slew_rate,         unit: V/us,    lsl: 0.4,   usl: null,  category: parametric, stage: production, time_ms: 30}
+  - {id: T130, name: phase_margin,      unit: deg,     lsl: 45,    usl: null,  category: parametric, stage: characterization, time_ms: 80}
+  - {id: T140, name: noise_density_1kHz, unit: nV/rtHz, lsl: null, usl: 50,    category: parametric, stage: characterization, time_ms: 200}
+  - {id: T150, name: output_noise_10Hz_10kHz_G101, unit: uVrms, lsl: null, usl: 600, category: parametric, stage: characterization, time_ms: 300}
+  - {id: T160, name: shutdown_pin_leakage, unit: uA, lsl: -1.0, usl: 1.0, category: leakage, stage: production, time_ms: 10}
+temperature_points_C: [-40, 25, 85, 125]
+over_temperature_overrides:   # apply at any point other than 25 C
+  T010: {lsl: 0.4, usl: 2.4}
+  T020: {lsl: -5.0, usl: 5.0}
+  T030: {usl: 300}
+  T070: {lsl: 86}
